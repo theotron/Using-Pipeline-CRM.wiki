@@ -12,6 +12,8 @@ _NB you can set the doc types in config/pipeline.config_
 
 ##Updating custom properties with code
 
+Among others, this feature can be useful for letting users manage their profile information. The code below will display and save custom properties for a Member linked to a Contact.
+
 ```csharp
 
 @using PipelineApp.Services;
