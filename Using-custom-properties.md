@@ -2,7 +2,13 @@ Pipeline objects come with a set of pre-built properties (e.g. Name, Email). You
 
 ##Adding custom properties
 
-To 
+To add custom properties, create a document type with the following naming:
+
+- Pipeline: pipelineMain
+- Organisation: pipelineOrganisation
+- Contact: pipelineContact
+
+_NB you can set the doc types in config/pipeline.config_
 
 ##Updating custom properties with code
 
