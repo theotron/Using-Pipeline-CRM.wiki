@@ -1,4 +1,4 @@
-To create a Pipeline from Umbraco form, create a new workflow type and use the Helper:
+To create a Pipeline from Umbraco form, use the Pipeline Helper in a new workflow type. For more information on extending Umbraco forms see https://our.umbraco.org/documentation/Products/UmbracoForms/Developer/Extending/Adding-a-Workflowtype
 
 ```csharp
 using System;
