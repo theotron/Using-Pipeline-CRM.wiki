@@ -1,19 +1,7 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using Umbraco.Forms.Core;
-using Umbraco.Forms.Core.Enums;
-using Umbraco.Core.Logging;
-using Umbraco.Forms.Data;
-using Umbraco.Forms.Data.Storage;
-using Umbraco.Forms.Core.Services;
-using Umbraco.Forms.Web.Services;
-using PipelineApp.Helpers;
+To create a Pipeline from Umbraco form, create a new workflow type and use the Helper:
 
-namespace PipelineDemo
-{
-    public class CreateOpportunity : WorkflowType
+```csharp
+public class CreateOpportunity : WorkflowType
     {
         // Generates the new workflow details for Contour in the workflow dropdown in Contour
         public CreateOpportunity()
@@ -30,23 +18,30 @@ namespace PipelineDemo
 
             // Get product page
             var helper = new Umbraco.Web.UmbracoHelper(Umbraco.Web.UmbracoContext.Current);
-            var currentPage = helper.AssignedContentItem;
+            var product = helper.AssignedContentItem;
 
+            // Create opportunity
+            var pipelineService = new PipelineApp.Services.PipelineService();
+            
             string name = record.RecordFields.SingleOrDefault(x => x.Value.Alias == "name").Value.ValuesAsString();
             string organisation = record.RecordFields.SingleOrDefault(x => x.Value.Alias == "organisation").Value.ValuesAsString();
             string email = record.RecordFields.SingleOrDefault(x => x.Value.Alias == "email").Value.ValuesAsString();
             string telephone = record.RecordFields.SingleOrDefault(x => x.Value.Alias == "telephone").Value.ValuesAsString();
             string comments = record.RecordFields.SingleOrDefault(x => x.Value.Alias == "comments").Value.ValuesAsString();
             
-            // Create opportunity using the Helper
-            var pipelineService = PipelineHelper.CreatePipeline(
-                "Enquiry about " + currentPage.Name,
+            pipelineService.CreateNew(
                 name, 
-                email, 
-                telephone, 
                 organisation,
-                comments
+                email,
+                telephone,
+                "Website query from " + product.Name,
+                comments, 
+                product.Id,
+                double.Parse(product.GetProperty("price").Value.ToString()), 
+                50, 
+                1
                 );
+
 
             foreach (RecordField rf in record.RecordFields.Values)
             {
@@ -66,4 +61,4 @@ namespace PipelineDemo
             return exceptions;
         }
     }
-}
+```
